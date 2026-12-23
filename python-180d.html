@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python 180 Days Roadmap</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  padding: 25px;
+}
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+header {
+  text-align: center;
+  padding: 35px 10px;
+}
+header h1 {
+  color: #38bdf8;
+  font-size: 32px;
+}
+header p {
+  color: #94a3b8;
+  margin-top: 10px;
+}
+.progress-box {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+.progress-bar {
+  background: #334155;
+  height: 12px;
+  border-radius: 20px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+.progress {
+  background: #22c55e;
+  height: 100%;
+  width: 0%;
+  transition: 0.3s;
+}
+.month {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.month h2 {
+  color: #38bdf8;
+  margin-bottom: 15px;
+}
+.day {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin: 7px 0;
+  background: #334155;
+  border-radius: 8px;
+}
+.day input {
+  width: 18px;
+  height: 18px;
+  accent-color: #22c55e;
+}
+.day label {
+  flex: 1;
+  cursor: pointer;
+}
+.day:has(input:checked) label {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+footer {
+  text-align: center;
+  color: #94a3b8;
+  padding: 25px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <h1>🐍 Python 180 Days Roadmap</h1>
+  <p>From Beginner to Advanced Python Developer</p>
+</header>
+
+<div class="progress-box">
+  <h3>Your Learning Progress</h3>
+  <p id="progressText">0 / 180 Days Completed</p>
+  <div class="progress-bar">
+    <div class="progress" id="progress"></div>
+  </div>
+</div>
+
+<div id="roadmap"></div>
+
+<footer>
+  <p>Consistency is the key to success 🚀</p>
+  <p>Practice Python Every Day!</p>
+</footer>
+
+</div>
+
+<script>
+const topics = [
+[
+"Introduction to Python",
+"Install Python and VS Code",
+"First Python Program",
+"Variables",
+"Data Types",
+"Type Casting",
+"Input and Output",
+"Operators",
+"Arithmetic Operators",
+"Comparison Operators",
+"Logical Operators",
+"Assignment Operators",
+"Strings",
+"String Indexing",
+"String Slicing",
+"String Methods",
+"F-Strings",
+"If Statements",
+"If Else",
+"If Elif Else",
+"Nested Conditions",
+"For Loops",
+"While Loops",
+"Break and Continue",
+"Range Function",
+"Nested Loops",
+"Pattern Programming",
+"Calculator Project",
+"Number Guessing Game",
+"Fundamentals Revision"
+],
+[
+"Introduction to Lists",
+"List Indexing and Slicing",
+"List Methods",
+"List Iteration",
+"List Comprehension",
+"Nested Lists",
+"Introduction to Tuples",
+"Tuple Methods",
+"Sets",
+"Set Operations",
+"Dictionaries",
+"Dictionary Methods",
+"Dictionary Iteration",
+"Nested Dictionaries",
+"List vs Tuple vs Set",
+"String Practice",
+"List Practice",
+"Tuple Practice",
+"Set Practice",
+"Dictionary Practice",
+"Sorting and Searching",
+"Lambda Functions",
+"Map and Filter",
+"Zip and Enumerate",
+"Unpacking",
+"Shallow and Deep Copy",
+"Contact Book Project",
+"Shopping Cart Project",
+"Data Structures Practice",
+"Monthly Revision"
+],
+[
+"Introduction to Functions",
+"Function Parameters",
+"Return Statements",
+"Default Arguments",
+"Keyword Arguments",
+"*args",
+"**kwargs",
+"Variable Scope",
+"Recursion",
+"Recursive Problems",
+"Modules",
+"Built-in Modules",
+"Custom Modules",
+"Packages",
+"Pip Installation",
+"Exception Handling",
+"Try and Except",
+"Finally and Else",
+"Custom Exceptions",
+"File Handling",
+"Reading Files",
+"Writing Files",
+"CSV Files",
+"JSON Files",
+"Date and Time",
+"Regular Expressions",
+"Debugging",
+"Expense Tracker Project",
+"File Organizer Project",
+"Monthly Revision"
+],
+[
+"Introduction to OOP",
+"Classes and Objects",
+"Constructors",
+"Instance Variables",
+"Class Variables",
+"Instance Methods",
+"Class Methods",
+"Static Methods",
+"Inheritance",
+"Multiple Inheritance",
+"Multilevel Inheritance",
+"Method Overriding",
+"Polymorphism",
+"Encapsulation",
+"Abstraction",
+"Properties and Decorators",
+"Magic Methods",
+"Operator Overloading",
+"Iterators",
+"Generators",
+"Decorators",
+"Context Managers",
+"Dataclasses",
+"Type Hints",
+"Virtual Environments",
+"Unit Testing",
+"Pytest Basics",
+"Bank Management Project",
+"Library Management Project",
+"Monthly Revision"
+],
+[
+"Introduction to APIs",
+"HTTP Methods",
+"Requests Library",
+"JSON API Responses",
+"API Error Handling",
+"Web Scraping Basics",
+"BeautifulSoup",
+"HTML Basics",
+"Introduction to SQL",
+"SQLite Database",
+"CRUD Operations",
+"Python Database Connection",
+"PostgreSQL Basics",
+"Database Relationships",
+"Pandas Introduction",
+"NumPy Introduction",
+"Data Cleaning",
+"Data Analysis",
+"Matplotlib",
+"Seaborn",
+"Flask Introduction",
+"Flask Routing",
+"Templates",
+"Forms and Validation",
+"Django Introduction",
+"Django Models",
+"Django Views",
+"Django Templates",
+"REST API Basics",
+"Monthly Revision"
+],
+[
+"Git Introduction",
+"GitHub Basics",
+"Git Commands",
+"Git Branching",
+"Python Coding Challenges",
+"Data Structures and Algorithms",
+"Searching Algorithms",
+"Sorting Algorithms",
+"Stack and Queue",
+"Linked Lists",
+"Time Complexity",
+"Space Complexity",
+"Multithreading",
+"Multiprocessing",
+"Asyncio",
+"Logging",
+"Environment Variables",
+"Security Basics",
+"Project Planning",
+"Build a REST API",
+"Database Application",
+"Web Application",
+"Project Testing",
+"Project Debugging",
+"Documentation",
+"Deployment Basics",
+"Final Project Development",
+"Final Project Testing",
+"Upload Projects to GitHub",
+"Final Review and Portfolio"
+]
+];
+
+const roadmap = document.getElementById("roadmap");
+let completed = JSON.parse(
+  localStorage.getItem("pythonDays") || "[]"
+);
+
+function updateProgress() {
+  const count = completed.length;
+  document.getElementById("progressText").textContent =
+    `${count} / 180 Days Completed`;
+
+  document.getElementById("progress").style.width =
+    (count / 180 * 100) + "%";
+}
+
+topics.forEach((monthTopics, monthIndex) => {
+  const section = document.createElement("section");
+  section.className = "month";
+
+  const heading = document.createElement("h2");
+  heading.textContent =
+    `Month ${monthIndex + 1}: Python Learning`;
+  section.appendChild(heading);
+
+  monthTopics.forEach((topic, topicIndex) => {
+    const dayNumber = monthIndex * 30 + topicIndex + 1;
+
+    const row = document.createElement("div");
+    row.className = "day";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.id = "day" + dayNumber;
+    checkbox.checked = completed.includes(dayNumber);
+
+    const label = document.createElement("label");
+    label.htmlFor = checkbox.id;
+    label.textContent = `Day ${dayNumber}: ${topic}`;
+
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        if (!completed.includes(dayNumber)) {
+          completed.push(dayNumber);
+        }
+      } else {
+        completed = completed.filter(
+          day => day !== dayNumber
+        );
+      }
+
+      localStorage.setItem(
+        "pythonDays",
+        JSON.stringify(completed)
+      );
+
+      updateProgress();
+    });
+
+    row.appendChild(checkbox);
+    row.appendChild(label);
+    section.appendChild(row);
+  });
+
+  roadmap.appendChild(section);
+});
+
+updateProgress();
+</script>
+
+</body>
+</html>
